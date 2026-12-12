@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035126-6D43-FiniteBaseZeroAdditiveSequencesHaveUltimatelyPeriodicGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer $m$ and a strictly increasing base of positive integers $a_1<\\cdots<a_m$. For each $n>m$, take $a_n$ to be the least integer $x>a_{n-1}$ such that $x\\ne a_i+a_j$ for every pair of indices $1\\le i<j<n$.\n\nFor every such base, are the first differences $D_n=a_{n+1}-a_n$ ultimately periodic? That is, must there exist integers $N\\ge1$ and $p\\ge1$ for which the following holds for every $n\\ge N$?\n$$\nD_{n+p}=D_n.\n$$",
+          "title": "Ultimate periodicity of first differences of zero-additive sequences with finite bases",
+          "value": "An answer would decide whether the greedy exclusion of sums of two distinct earlier terms forces the spacings between consecutive values to repeat from some point onward for every finite starting base."
+        },
+        "zh": {
+          "statement": "任取正整数 $m$ 和严格递增的正整数初值 $a_1<\\cdots<a_m$。对每个 $n>m$，取 $a_n$ 为满足下述条件的最小整数 $x>a_{n-1}$。对所有下标对 $1\\le i<j<n$，均有 $x\\ne a_i+a_j$。\n\n对每组这样的初值，一阶差分 $D_n=a_{n+1}-a_n$ 是否总是最终周期的？也就是说，是否必有整数 $N\\ge1$ 和 $p\\ge1$，使下式对每个 $n\\ge N$ 都成立？\n$$\nD_{n+p}=D_n.\n$$",
+          "title": "任意有限初值的零可加数列的一阶差分最终周期性",
+          "value": "解答将确定，在贪心排除两个互异在先项之和的规则下，任意有限初值所生成的数列，其相邻项间距是否总会从某处起重复。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steven R. Finch"
+        ],
+        "locator": "Section Five, the definition spanning printed pages sixteen and seventeen and the periodicity question in the first paragraph on printed page seventeen. Finch is cited there and listed as reference five on printed page twenty.",
+        "path": "README.md",
+        "prior_credit": "The journal article by Bosma and coauthors attributes the definition of additive sequences to Raymond Queneau and cites Steven R. Finch for the periodicity question. The finite-base formulation here follows the journal article.",
+        "revision": "92d10afeb9420b264957f9b85c98057ab99ca3f6",
+        "sha256": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31"
+      },
+      "state": "preparing",
+      "target_digest": "a823eb289eab691e13d5966a6a01c8f40be9e08a72cbc09a38bf0e7563386bdb"
+    }
+  }
 }
