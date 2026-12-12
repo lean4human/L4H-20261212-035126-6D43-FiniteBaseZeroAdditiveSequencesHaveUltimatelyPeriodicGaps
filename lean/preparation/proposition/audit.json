@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A base of length one satisfies the order requirement automatically and still must have a positive seed.",
+      "clause": "positive-increasing-base",
+      "conclusion": "For every admissible base, the target requires an infinite extension satisfying the greedy rule and the periodicity property.",
+      "definitions": "A function from the finite index type lists the ordered base, and StrictMono requires a strict increase over its whole domain.",
+      "dependencies": "The Lean base uses only natural numbers, the finite index type, its order and the standard strict monotonicity predicate.",
+      "hypotheses": "The length is positive, and each seed is positive. These hypotheses give exactly the stated finite positive increasing bases.",
+      "nonvacuity": "The consecutive positive integers beginning at one provide a strictly increasing admissible base for every positive length.",
+      "quantifiers": "The target quantifies over every positive length and then over every natural number tuple of that length.",
+      "scope_and_credit": "The journal begins its definition of additive sequences on printed page sixteen and attributes it to Queneau.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last seeded Lean index is the length minus one, so the first unseeded index is the length itself.",
+      "clause": "seeded-infinite-sequence",
+      "conclusion": "The generated sequence starts with exactly the prescribed entries before the first index to which the recurrence applies.",
+      "definitions": "StrictMono expresses global strict increase. The equality at each finite index identifies the initial segment with the given tuple.",
+      "dependencies": "The correspondence uses the natural number projection of a finite index and the standard order of the sequence values.",
+      "hypotheses": "The input tuple is strictly increasing and positive, so these equalities are compatible with the required order of the extension.",
+      "nonvacuity": "The seeded segment is valid on the base hypotheses. At each subsequent step only a finite set of candidate values is excluded.",
+      "quantifiers": "After the universal choice of an admissible base, the target asks for a natural number sequence with one entry at each index.",
+      "scope_and_credit": "The infinite sequence extending its base is part of Queneau’s definition as reproduced across printed pages sixteen and seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first step is included at the Lean index equal to the length. At positive indices the predecessor subtraction is exact.",
+      "clause": "least-valid-successor",
+      "conclusion": "IsLeast requires the current entry to be admissible and to be no greater than any other admissible candidate.",
+      "definitions": "The set in IsLeast requires a strict increase and excludes every value representable by a pair of distinct earlier terms.",
+      "dependencies": "IsLeast supplies both admissibility and minimality under the natural number order. Positivity makes the source integer minimum the same.",
+      "hypotheses": "The current Lean index is at least the positive base length, so the predecessor index denotes an actual earlier entry.",
+      "nonvacuity": "The forbidden sums form a finite set and candidates above the last term are unbounded. An admissible minimum exists and is unique.",
+      "quantifiers": "For each index after the seed segment the target requires a least element in the set of eligible next values.",
+      "scope_and_credit": "The least-value rule spanning printed pages sixteen and seventeen is used with zero allowed representations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When fewer than two earlier entries exist the forbidden pair set is empty. A repeated index is excluded from the pair domain.",
+      "clause": "pair-of-distinct-earlier-terms",
+      "conclusion": "An admissible candidate has zero representations as a sum of two terms at distinct earlier positions.",
+      "definitions": "Negating the existence of such a pair is equivalent to requiring inequality for every distinct earlier pair.",
+      "dependencies": "Strict increase makes distinct indices correspond to distinct earlier values. Integer addition of positive terms agrees with natural number addition.",
+      "hypotheses": "The indices are natural numbers in Lean. Strict inequality between them enforces distinctness and the bound on the second enforces both earlier index bounds.",
+      "nonvacuity": "The restriction removes finitely many sums from the infinite set of integers above the previous term.",
+      "quantifiers": "A candidate is excluded if there exists an ordered increasing pair of indices strictly before the current index with the stated sum.",
+      "scope_and_credit": "The question follows the zero-additive definition on printed page seventeen with a strict index inequality. The same-index convention appears as a terminological remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first Lean gap uses indices zero and one and corresponds to the first gap in the one-based source notation.",
+      "clause": "first-differences",
+      "conclusion": "The sequence whose ultimate periodicity is asserted consists of gaps between consecutive sequence terms.",
+      "definitions": "Lean uses the next term minus the current term at each of the two indices, which expands the first-difference notation of the source.",
+      "dependencies": "The expansion relies on natural number addition and subtraction and the order hypothesis for the generated sequence.",
+      "hypotheses": "Global strict increase ensures each natural number subtraction equals the corresponding positive integer difference.",
+      "nonvacuity": "The infinite sequence supplies both terms in every gap and its strict increase makes every gap positive.",
+      "quantifiers": "For the sequence obtained from each admissible base, the two sides compare consecutive gaps at an arbitrary tail index and its shift.",
+      "scope_and_credit": "The first paragraph on printed page seventeen explicitly defines periodicity using first differences and cites Finch for the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean cutoff zero represents source cutoff one, and period one permits a constant gap tail.",
+      "clause": "cutoff-and-positive-period",
+      "conclusion": "The target permits the cutoff and period to depend on the full base, as the manuscript assumptions say.",
+      "definitions": "An ultimately periodic gap sequence has a cutoff and a positive integer shift that works for the entire tail.",
+      "dependencies": "The shifted gap is defined at every natural index because the sequence is infinite. Index translation preserves period length.",
+      "hypotheses": "The cutoff is a natural number and the period is a strictly positive natural number. One is added to convert the cutoff to the source indexing.",
+      "nonvacuity": "The indices above any proposed cutoff form an infinite tail. Strict positivity of the period rules out zero-shift reflexivity.",
+      "quantifiers": "The cutoff and period are chosen after the base and the generated sequence. They precede the universal quantifier over later indices.",
+      "scope_and_credit": "This quantifier order spells out the meaning of ultimately periodic in the source question on printed page seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is required at the cutoff itself. The index translation includes it and applies to both sides of the equality.",
+      "clause": "one-period-for-all-later-gaps",
+      "conclusion": "The displayed equality holds for every index in the specified tail. This is the affirmative proposition corresponding to the question.",
+      "definitions": "The left gap is based at the shifted index and the right gap at the current index. Both are expressed with consecutive sequence terms.",
+      "dependencies": "The equality uses the same strictly increasing sequence on both sides, with ordinary arithmetic on index offsets.",
+      "hypotheses": "The chosen period is positive and only indices at or beyond the cutoff enter the equality.",
+      "nonvacuity": "Every tail index is in the domain of the infinite sequence and positive shifts refer to later gaps.",
+      "quantifiers": "For each admissible base, the same chosen positive period is used at every gap index greater than or equal to the chosen cutoff.",
+      "scope_and_credit": "The equation is the frozen manuscript’s explicit form of the journal question about ultimate periodicity of first differences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "171f6274cd9c56abf78cc9dc52de4f862d4d0f58e0907fdb91079a517edb7cbc",
+  "repository": "lean4human/L4H-20261212-035126-6D43-FiniteBaseZeroAdditiveSequencesHaveUltimatelyPeriodicGaps",
+  "reviewer_operation": "site-review-6nL-vo0PHXRK4y2rBg0xRSKUvubiJS1l8SluXOIsaN8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the whole open question in the first paragraph on printed page seventeen together with the definition that begins on printed page sixteen. It accounts for the positive increasing finite base, preservation of the seeds, the least admissible successor, exclusion of sums at strictly ordered earlier indices, consecutive gaps, and one positive period holding at every index from a base-dependent cutoff. The one-based manuscript and the zero-based Lean target differ by a uniform index shift. The attribution to Finch follows the journal reference and the fixed statement follows the journal wording.",
+  "source_digest": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31",
+  "target_id": "proposition"
+}

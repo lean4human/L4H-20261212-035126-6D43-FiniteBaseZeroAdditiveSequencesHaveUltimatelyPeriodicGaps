@@ -24,6 +24,30 @@
           "value": "解答将确定，在贪心排除两个互异在先项之和的规则下，任意有限初值所生成的数列，其相邻项间距是否总会从某处起重复。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-term base is allowed, so the first extension can have no eligible pair. The greedy clause starts with the first unseeded index. A Lean cutoff of zero is the first one-based gap index. A period of one is allowed.",
+        "correspondence": {
+          "conclusion": "For each admissible base, the resulting infinite sequence has an index cutoff and a positive period that repeat its consecutive gaps at every index from that cutoff onward.",
+          "correspondence": "Translate a one-based index into Lean by subtracting one. The index change applies to the seed positions, the greedy step, both summand indices, the gap index and the cutoff. The period length stays the same.",
+          "definitions": "The base is the prescribed initial segment. After that segment, each term is the least integer above the preceding term that avoids every sum of two earlier terms with distinct indices. A first difference is the next term minus the current term.",
+          "hypotheses": "The length is any positive integer and every entry of the strictly increasing base is positive. These hypotheses preserve the domain of increasing positive integer sequences in the journal section.",
+          "reviewer": "site-review-6nL-vo0PHXRK4y2rBg0xRSKUvubiJS1l8SluXOIsaN8",
+          "scope": "The source is the zero-additive periodicity question in the journal article. Its base length is arbitrary and each excluded sum uses two earlier terms. The journal credits Finch for the question and Queneau for the definition.",
+          "source_statement": "The first paragraph on printed page seventeen of the journal article asks whether the first differences of the zero-additive sequences just defined are always ultimately periodic."
+        },
+        "dependencies": "The only Lean import is Mathlib. Finite indexing, strict increase, order and natural number arithmetic suffice to state the target. The body expresses ultimate periodicity as a proof obligation.",
+        "domains": "Positive integer seeds form a finite indexed natural number tuple in Lean. Generated values, indices and periods are natural numbers. Being greater than a positive previous term makes the integer candidate domain equivalent to the natural number candidate domain.",
+        "evidence": {
+          "audit_sha256": "f77ff4fad9ff31d33edd03b4df9f10cca26e91db84f4798fbcd3fba646ccef73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "171f6274cd9c56abf78cc9dc52de4f862d4d0f58e0907fdb91079a517edb7cbc"
+        },
+        "nonvacuity": "Admissible bases exist at every positive length. A finite prefix gives only finitely many forbidden sums and the integers above its last entry are unbounded. The recurrence therefore has a unique next term at every step.",
+        "preparer": "site-publication-92d10afeb9420b264957f9b85c98057ab99ca3f6",
+        "reviewer": "site-review-6nL-vo0PHXRK4y2rBg0xRSKUvubiJS1l8SluXOIsaN8",
+        "source_sha256": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31",
+        "target_digest": "a823eb289eab691e13d5966a6a01c8f40be9e08a72cbc09a38bf0e7563386bdb"
+      },
       "source": {
         "authors": [
           "Steven R. Finch"
@@ -34,7 +58,7 @@
         "revision": "92d10afeb9420b264957f9b85c98057ab99ca3f6",
         "sha256": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a823eb289eab691e13d5966a6a01c8f40be9e08a72cbc09a38bf0e7563386bdb"
     }
   }
