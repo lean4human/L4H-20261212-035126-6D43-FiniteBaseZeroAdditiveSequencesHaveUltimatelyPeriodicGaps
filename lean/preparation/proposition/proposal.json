@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $m$ and a strictly increasing base of positive integers $a_1<\\cdots<a_m$.",
+      "id": "positive-increasing-base",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n    ∀ seeds : Fin m → ℕ, StrictMono seeds → (∀ i : Fin m, 0 < seeds i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a positive integer $m$ and a strictly increasing base of positive integers $a_1<\\cdots<a_m$.",
+      "id": "seeded-infinite-sequence",
+      "lean_fragment": "∃ a : ℕ → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin m, a i.val = seeds i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n>m$, take $a_n$ to be the least integer $x>a_{n-1}$ such that $x\\ne a_i+a_j$ for every pair of indices $1\\le i<j<n$.",
+      "id": "least-valid-successor",
+      "lean_fragment": "(∀ n : ℕ, m ≤ n →\n          IsLeast\n            {x : ℕ | a (n - 1) < x ∧\n              ¬ (∃ i j : ℕ, i < j ∧ j < n ∧ a i + a j = x)}\n            (a n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x\\ne a_i+a_j$ for every pair of indices $1\\le i<j<n$",
+      "id": "pair-of-distinct-earlier-terms",
+      "lean_fragment": "¬ (∃ i j : ℕ, i < j ∧ j < n ∧ a i + a j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such base, are the first differences $D_n=a_{n+1}-a_n$ ultimately periodic?",
+      "id": "first-differences",
+      "lean_fragment": "a (n + p + 1) - a (n + p) = a (n + 1) - a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, must there exist integers $N\\ge1$ and $p\\ge1$ for which the following holds for every $n\\ge N$?",
+      "id": "cutoff-and-positive-period",
+      "lean_fragment": "∃ N p : ℕ, 0 < p ∧\n          ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_{n+p}=D_n.\n$$",
+      "id": "one-period-for-all-later-gaps",
+      "lean_fragment": "∀ n : ℕ, N ≤ n →\n            a (n + p + 1) - a (n + p) = a (n + 1) - a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92d10afeb9420b264957f9b85c98057ab99ca3f6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the seed order, the least admissible next term and the exact requirement that one positive period works for all first differences beyond a cutoff chosen for that base. It records the open question in its affirmative form.",
+      "credit": "The journal article by Bosma, Bruin, Fokkink, Grube, Reuijl and Tromp credits Raymond Queneau with the definition and cites Steven R. Finch for the periodicity question. The finite-base formulation is taken from the journal article.",
+      "motivation": "The question asks whether greedily avoiding sums of two distinct earlier terms forces the gaps between consecutive terms to repeat from some point onward for every finite increasing base of positive integers.",
+      "statement": "Fix a positive integer $m$ and a strictly increasing base of positive integers $a_1<\\cdots<a_m$. For each $n>m$, take $a_n$ to be the least integer $x>a_{n-1}$ such that $x\\ne a_i+a_j$ for every pair of indices $1\\le i<j<n$.\n\nFor every such base, are the first differences $D_n=a_{n+1}-a_n$ ultimately periodic? That is, must there exist integers $N\\ge1$ and $p\\ge1$ for which the following holds for every $n\\ge N$?\n$$\nD_{n+p}=D_n.\n$$",
+      "title": "Ultimate periodicity of first differences of zero-additive sequences with finite bases"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了初值的顺序、每步取最小合法后继的规则，以及对每组初值选取截点和同一个正周期的要求。目标登记的是这一开放问题的肯定命题。",
+      "credit": "Bosma、Bruin、Fokkink、Grube、Reuijl 和 Tromp 的期刊论文将定义归于 Raymond Queneau，并在周期性问题处引用 Steven R. Finch。本题的有限初值表述采用该期刊论文的版本。",
+      "motivation": "问题询问，对任意一组有限且严格递增的正整数初值，按贪心规则避开两个互异在先项之和，是否总会使相邻项的间距从某处起周期性重复。",
+      "statement": "任取正整数 $m$ 和严格递增的正整数初值 $a_1<\\cdots<a_m$。对每个 $n>m$，取 $a_n$ 为满足下述条件的最小整数 $x>a_{n-1}$。对所有下标对 $1\\le i<j<n$，均有 $x\\ne a_i+a_j$。\n\n对每组这样的初值，一阶差分 $D_n=a_{n+1}-a_n$ 是否总是最终周期的？也就是说，是否必有整数 $N\\ge1$ 和 $p\\ge1$，使下式对每个 $n\\ge N$ 都成立？\n$$\nD_{n+p}=D_n.\n$$",
+      "title": "任意有限初值的零可加数列的一阶差分最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035126-6D43-FiniteBaseZeroAdditiveSequencesHaveUltimatelyPeriodicGaps",
+  "review_scope": {
+    "boundary_cases": "A one-term base is allowed, so the first extension can have no eligible pair. The greedy clause starts with the first unseeded index. A Lean cutoff of zero is the first one-based gap index. A period of one is allowed.",
+    "correspondence": {
+      "conclusion": "For each admissible base, the resulting infinite sequence has an index cutoff and a positive period that repeat its consecutive gaps at every index from that cutoff onward.",
+      "correspondence": "Translate a one-based index into Lean by subtracting one. The index change applies to the seed positions, the greedy step, both summand indices, the gap index and the cutoff. The period length stays the same.",
+      "definitions": "The base is the prescribed initial segment. After that segment, each term is the least integer above the preceding term that avoids every sum of two earlier terms with distinct indices. A first difference is the next term minus the current term.",
+      "hypotheses": "The length is any positive integer and every entry of the strictly increasing base is positive. These hypotheses preserve the domain of increasing positive integer sequences in the journal section.",
+      "reviewer": "site-review-6nL-vo0PHXRK4y2rBg0xRSKUvubiJS1l8SluXOIsaN8",
+      "scope": "The source is the zero-additive periodicity question in the journal article. Its base length is arbitrary and each excluded sum uses two earlier terms. The journal credits Finch for the question and Queneau for the definition.",
+      "source_statement": "The first paragraph on printed page seventeen of the journal article asks whether the first differences of the zero-additive sequences just defined are always ultimately periodic."
+    },
+    "dependencies": "The only Lean import is Mathlib. Finite indexing, strict increase, order and natural number arithmetic suffice to state the target. The body expresses ultimate periodicity as a proof obligation.",
+    "domains": "Positive integer seeds form a finite indexed natural number tuple in Lean. Generated values, indices and periods are natural numbers. Being greater than a positive previous term makes the integer candidate domain equivalent to the natural number candidate domain.",
+    "nonvacuity": "Admissible bases exist at every positive length. A finite prefix gives only finitely many forbidden sums and the integers above its last entry are unbounded. The recurrence therefore has a unique next term at every step.",
+    "preparer": "site-publication-92d10afeb9420b264957f9b85c98057ab99ca3f6",
+    "reviewer": "site-review-6nL-vo0PHXRK4y2rBg0xRSKUvubiJS1l8SluXOIsaN8",
+    "source_sha256": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31",
+    "target_digest": "a823eb289eab691e13d5966a6a01c8f40be9e08a72cbc09a38bf0e7563386bdb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven R. Finch"
+    ],
+    "locator": "Section Five, the definition spanning printed pages sixteen and seventeen and the periodicity question in the first paragraph on printed page seventeen. Finch is cited there and listed as reference five on printed page twenty.",
+    "path": "README.md",
+    "prior_credit": "The journal article by Bosma and coauthors attributes the definition of additive sequences to Raymond Queneau and cites Steven R. Finch for the periodicity question. The finite-base formulation here follows the journal article.",
+    "revision": "92d10afeb9420b264957f9b85c98057ab99ca3f6",
+    "sha256": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31"
+  },
+  "source_digest": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31",
+  "sources": {
+    "README.md": {
+      "sha256": "38a39e37d3cdc4b94f23c9c4db103cd4d2efab12cc736258ec449666d0de9a31"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∀ seeds : Fin m → ℕ, StrictMono seeds → (∀ i : Fin m, 0 < seeds i) →\n      ∃ a : ℕ → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin m, a i.val = seeds i) ∧\n        (∀ n : ℕ, m ≤ n →\n          IsLeast\n            {x : ℕ | a (n - 1) < x ∧\n              ¬ (∃ i j : ℕ, i < j ∧ j < n ∧ a i + a j = x)}\n            (a n)) ∧\n        ∃ N p : ℕ, 0 < p ∧\n          ∀ n : ℕ, N ≤ n →\n            a (n + p + 1) - a (n + p) = a (n + 1) - a n\n",
+    "state": "preparing",
+    "target_digest": "a823eb289eab691e13d5966a6a01c8f40be9e08a72cbc09a38bf0e7563386bdb"
+  },
+  "target_id": "proposition"
+}
